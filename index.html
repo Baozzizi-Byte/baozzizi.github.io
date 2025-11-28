@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>23405200103黄思语的第一个网页</title>
+    <style>
+        /* 全局样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "微软雅黑", sans-serif;
+        }
+        
+        /* 导航栏样式：浅橙色主题 */
+        header {
+            background-color: #FFC87C; /* 浅橙色背景 */
+            color: #8B4513; /* 深棕色文字，保证可读性 */
+            padding: 10px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(255, 200, 124, 0.4); /* 浅橙色阴影 */
+        }
+        
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: row; /* 横向排列 */
+            align-items: center; /* 垂直居中 */
+            gap: 20px;
+        }
+        
+        /* Logo在最左侧 */
+        .logo-img {
+            width: 60px;    /* Logo尺寸 */
+            height: auto;
+            border-radius: 8px;
+            object-fit: contain;
+        }
+        
+        /* 网站名称 */
+        .site-name {
+            font-size: 18px;
+            font-weight: bold;
+            white-space: nowrap; /* 防止换行 */
+            margin-right: auto; /* 推导航菜单到最右侧 */
+        }
+        
+        /* 导航菜单在最右侧 */
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        .nav-menu li a {
+            color: #8B4513; /* 深棕色文字 */
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s;
+            white-space: nowrap;
+        }
+        
+        .nav-menu li a:hover {
+            color: #D2691E; /* 巧克力色hover效果 */
+        }
+        
+        /* Banner区域样式（浅橙色主题）- 已修复居中问题 */
+        .banner {
+            height: 400px;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                        url('images/banner.jpg'); /* 本地图片路径 */
+            background-size: cover;
+            background-position: center;
+            /* 关键：添加flex布局实现内容居中 */
+            display: flex;
+            align-items: center; /* 垂直居中 */
+            justify-content: center; /* 水平居中 */
+            color: white;
+            text-align: center; /* 文字内部居中 */
+            padding: 0 20px; /* 左右内边距，防止内容贴边 */
+        }
+        
+        .banner-content {
+            max-width: 800px;
+        }
+        
+        .banner h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+        
+        .banner p {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .banner-btn {
+            display: inline-block;
+            background-color: #FFE4B5; /* 淡橙色按钮 */
+            color: #8B4513; /* 深棕色文字 */
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 18px;
+            transition: background-color 0.3s;
+            border: 1px solid #FFC87C;
+        }
+        
+        .banner-btn:hover {
+            background-color: #FFDAB9; /* 桃色hover */
+        }
+        
+        /* 主要内容区域 */
+        .container {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+            background-color: #FFF9E8; /* 极浅橙色背景，提升整体柔和感 */
+            border-radius: 15px;
+            padding: 30px;
+        }
+        
+        .content-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #D2691E; /* 巧克力色标题 */
+        }
+        
+        .content-title h2 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+        
+        .content-title p {
+            color: #8B4513; /* 深棕色说明文字 */
+            font-size: 18px;
+        }
+        
+        /* 内容卡片布局 */
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(255, 200, 124, 0.2); /* 浅橙色阴影 */
+            transition: transform 0.3s;
+            border: 1px solid #FFE4B5;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(255, 200, 124, 0.3); /* 浅橙色阴影加深 */
+        }
+        
+        .card-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .card-content {
+            padding: 20px;
+        }
+        
+        .card-content h3 {
+            color: #D2691E; /* 巧克力色卡片标题 */
+            margin-bottom: 10px;
+            font-size: 22px;
+        }
+        
+        .card-content p {
+            color: #5D4037; /* 棕色文字 */
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .card-btn {
+            display: inline-block;
+            color: #D2691E; /* 巧克力色链接 */
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+            border-bottom: 2px solid #FFE4B5;
+        }
+        
+        .card-btn:hover {
+            color: #8B4513; /* 深棕色hover */
+            border-bottom-color: #FFC87C;
+        }
+        
+        /* 关于我部分 - 减小照片和文字间隔 */
+        .about {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px; /* 从40px减小到15px，缩小间隔 */
+            align-items: center; /* 垂直居中对齐 */
+            margin-bottom: 60px;
+        }
+        
+        .about-img {
+            flex: 1;
+            min-width: 250px; /* 减小最小宽度，让布局更紧凑 */
+            display: flex;
+            justify-content: center; /* 图片居中，视觉上更紧凑 */
+        }
+        
+        .about-img img {
+            width: 80%; /* 适当增大图片宽度 */
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(255, 200, 124, 0.2); /* 浅橙色阴影 */
+            border: 3px solid #FFE4B5;
+        }
+        
+        .about-content {
+            flex: 2;
+            min-width: 300px;
+            padding-left: 10px; /* 可选：添加少量左边距，避免文字贴太近 */
+        }
+        
+        .about-content h3 {
+            font-size: 28px;
+            color: #D2691E; /* 巧克力色标题 */
+            margin-bottom: 20px;
+        }
+        
+        .about-content p {
+            color: #5D4037; /* 棕色文字 */
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        /* 页脚样式（浅橙色主题） */
+        footer {
+            background-color: #FFC87C; /* 浅橙色背景，与导航栏一致 */
+            color: #8B4513; /* 深棕色文字 */
+            padding: 60px 20px 20px;
+        }
+        
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-col h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+            color: #8B4513;
+        }
+        
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 3px;
+            background-color: #FFE4B5; /* 淡橙色下划线 */
+        }
+        
+        .footer-col ul {
+            list-style: none;
+        }
+        
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-col ul li a {
+            color: #5D4037; /* 棕色文字 */
+            text-decoration: none;
+            transition: color 0.3s, padding-left 0.3s;
+        }
+        
+        .footer-col ul li a:hover {
+            color: #8B4513; /* 深棕色hover */
+            padding-left: 5px;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #FFE4B5; /* 淡橙色边框 */
+            color: #8B4513; /* 深棕色文字 */
+        }
+
+        /* 响应式优化 */
+        @media (max-width: 992px) {
+            .navbar {
+                flex-direction: column; /* 小屏幕竖向排列 */
+                gap: 15px;
+                padding: 15px 0;
+            }
+            
+            .site-name {
+                margin-right: 0;
+                text-align: center;
+            }
+            
+            .nav-menu {
+                gap: 20px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .nav-menu {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .site-name {
+                font-size: 16px;
+            }
+            
+            .container {
+                padding: 15px;
+                margin: 20px auto;
+            }
+            
+            .about {
+                gap: 20px; /* 移动端适当增大间隔 */
+            }
+            
+            .about-img img {
+                width: 90%; /* 移动端图片更宽 */
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏区域：Logo在最左侧（浅橙色主题） -->
+    <header>
+        <div class="navbar">
+            <!-- Logo在最左侧 -->
+            <img src="images/baozzizi.png" alt="黄思语的Logo" class="logo-img">
+            
+            <!-- 网站名称 -->
+            <div class="site-name">23405200103黄思语的第一个网站</div>
+            
+            <!-- 导航菜单在最右侧 -->
+            <ul class="nav-menu">
+                <li><a href="#home">首页</a></li>
+                <li><a href="#projects">作品</a></li>
+                <li><a href="#about">关于我</a></li>
+                <li><a href="#contact">联系</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Banner区域 -->
+    <section class="banner" id="home">
+        <div class="banner-content">
+            <h1>欢迎来到黄思语的个人网站</h1>
+            <p>探索我的作品、学习历程和创意想法</p>
+            <a href="#projects" class="banner-btn">查看我的作品</a>
+        </div>
+    </section>
+
+    <!-- 主要内容区域 -->
+    <main class="container">
+        <!-- 作品展示部分 -->
+        <section id="projects">
+            <div class="content-title">
+                <h2>我的作品</h2>
+                <p>记录我的学习成果和创意项目</p>
+            </div>
+            
+            <div class="card-container">
+                <!-- 作品卡片1 -->
+                <div class="card">
+                    <img src="images\4.jpg" alt="网页设计作品" class="card-img">
+                    <div class="card-content">
+                        <h3>平面设计</h3>
+                        <p>使用PS，画世界，CLIPStudioPaint设计的平面作品。</p>
+                        <a href="#" class="card-btn">查看详情 →</a>
+                    </div>
+                </div>
+                
+                <!-- 作品卡片2 -->
+                <div class="card">
+                    <img src="images/3.jpg" alt="Figma交互设计作品" class="card-img">
+                    <div class="card-content">
+                        <h3>手绘作品</h3>
+                        <p>感谢三分钟热度的自己，现在是样样通样样松。</p>
+                        <a href="#" class="card-btn">查看详情 →</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="images/2.jpg" alt="Figma交互设计作品" class="card-img">
+                    <div class="card-content">
+                        <h3>摄影设计</h3>
+                        <p>感谢iPhone xs的支持。</p>
+                        <a href="#" class="card-btn">查看详情 →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 关于我部分 -->
+        <section class="about" id="about">
+            <div class="about-img">
+                <img src="images/5.jpg" alt="黄思语的个人照片" class="about-photo">
+            </div>
+            <div class="about-content">
+                <h3>关于我</h3>
+                <p>大家好！我是黄思语，我喜欢画画，弹钢琴，喜欢尝试新鲜的事物，目前正在学习前端开发和UI设计，希望可以继续学习后端知识。</p>
+                <p>我擅长HTML等前端技术，已经有过一个使用Figma制作的交互作品，希望能够继续精进落地。我相信技术和创意的结合能创造出令人满意的作品。</p>
+                <p>在这个网站上，我会分享我的学习历程、项目作品和心得体会。欢迎大家一起交流学习！</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚区域 -->
+    <footer id="contact">
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3>关于我</h3>
+                <ul>
+                    <li><a href="#about">个人简介</a></li>
+                    <li><a href="#projects">我的作品</a></li>
+                    <li><a href="#">学习经历</a></li>
+                    <li><a href="#">技能特长</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h3>联系我</h3>
+                <ul>
+                    <li><a href="mailto:example@mail.com">邮箱：3172585883@qq.com</a></li>
+                    <li><a href="#">微信：alhh19976313520</a></li>
+                    <li><a href="#">GitHub：@baozzizi</a></li>
+                    <li><a href="#">QQ：3172585883</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h3>快速链接</h3>
+                <ul>
+                    <li><a href="#home">首页</a></li>
+                    <li><a href="#projects">作品展示</a></li>
+                    <li><a href="#about">关于我</a></li>
+                    <li><a href="#">留言板</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 23405200103黄思语的第一个网页 | 学号：23405200103 | 所有权利保留</p>
+        </div>
+    </footer>
+</body>
+</html>
